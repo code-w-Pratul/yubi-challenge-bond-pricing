@@ -1,0 +1,58 @@
+# Linux verification. This is the ONLY place the Docker image and the Linux build are exercised:
+# the project was developed on Windows without Docker. Check the Actions tab after pushing.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    name: docker build + run (the one command)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: docker build
+        run: |
+          start=$(date +%s)
+          docker build -t yubibond .
+          echo "docker build took $(( $(date +%s) - start )) s"
+      - name: docker run (tests + sample)
+        run: |
+          start=$(date +%s)
+          docker run --rm yubibond | tee run-output.txt
+          echo "docker run took $(( $(date +%s) - start )) s"
+          grep -q '"failed": 0' run-output.txt
+
+  native:
+    name: native ./run.sh + asan (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: install build tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build
+      - name: ./run.sh (release preset, tests + sample)
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: |
+          start=$(date +%s)
+          ./run.sh
+          echo "./run.sh took $(( $(date +%s) - start )) s"
+      - name: dev preset (-Werror) tests
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: cmake --preset dev && cmake --build --preset dev && ctest --preset dev
+      - name: ASan + UBSan tests (leak detection on, as on Linux by default)
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: cmake --preset asan && cmake --build --preset asan && ctest --preset asan

@@ -27,12 +27,16 @@ else()
   message(FATAL_ERROR "Unsupported compiler ${CMAKE_CXX_COMPILER_ID}: use GCC or Clang.")
 endif()
 
-# ---- Pinned third-party code (exact commits; tags noted).
+# ---- Pinned third-party code.
+# Each dependency is a fixed archive verified by SHA-256 (CMake refuses a mismatching download).
+# Archives replaced `git clone` because cloning took ~6 minutes on first configure; the archives
+# download in seconds. The SHA-256 values were computed from downloads on 2026-12-06.
 include(FetchContent)
-# nlohmann/json v3.11.3. Used only by the io module and the integration test.
+# nlohmann/json v3.11.3 (official release asset). Used only by the io module and the integration test.
 FetchContent_Declare(nlohmann_json
-  GIT_REPOSITORY https://github.com/nlohmann/json.git
-  GIT_TAG        9cca280a4d0ccf0c08f47a99aa71d1b0e52f8d03
+  URL      https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+  URL_HASH SHA256=d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
 set(JSON_Install OFF CACHE BOOL "" FORCE)
@@ -64,10 +68,11 @@ target_link_libraries(yubi_cli PRIVATE yubi)
 
 if(YUBI_BUILD_TESTS)
   enable_testing()
-  # GoogleTest v1.15.2, pinned to its exact commit.
+  # GoogleTest v1.15.2: archive of commit b514bdc898e2951020cbdca1304b75f5950d1f59.
   FetchContent_Declare(googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG        b514bdc898e2951020cbdca1304b75f5950d1f59
+    URL      https://github.com/google/googletest/archive/b514bdc898e2951020cbdca1304b75f5950d1f59.tar.gz
+    URL_HASH SHA256=9257316d65d6259f6596bc4fa5464092305ab3f3d9dc6d7e5780ab462d8baa64
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
   )
   set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
   set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
@@ -76,10 +81,11 @@ if(YUBI_BUILD_TESTS)
 endif()
 
 if(YUBI_BUILD_BENCHMARKS)
-  # Google Benchmark v1.9.4, pinned to its exact commit.
+  # Google Benchmark v1.9.4: archive of commit eddb0241389718a23a42db6af5f0164b6e0139af.
   FetchContent_Declare(googlebenchmark
-    GIT_REPOSITORY https://github.com/google/benchmark.git
-    GIT_TAG        eddb0241389718a23a42db6af5f0164b6e0139af
+    URL      https://github.com/google/benchmark/archive/eddb0241389718a23a42db6af5f0164b6e0139af.tar.gz
+    URL_HASH SHA256=5580831930bafe41ecb74f2af47d9adcec25d5bb02c30228d37b7032e0aa6122
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
   )
   set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
   set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)

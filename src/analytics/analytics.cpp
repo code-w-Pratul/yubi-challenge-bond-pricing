@@ -20,6 +20,7 @@ Result<Analytics> compute_analytics(const PricingSetup& setup, double yield) {
   double weighted_time = 0.0;  // SUM tau_k * PV_k
   double convexity_sum = 0.0;  // SUM CF_k * tau_k * (tau_k + 1/m) / base^(e_k + 2)
   for (const DiscountedFlow& f : setup.flows) {
+    if (f.amount == 0.0) continue;  // contributes exactly 0; avoids 0/0 = NaN when base^e underflows
     const double e = static_cast<double>(f.k) + setup.w;  // = m * tau_k
     const double tau = e / m;
     const double pv = f.amount / std::pow(base, e);

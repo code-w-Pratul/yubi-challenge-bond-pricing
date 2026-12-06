@@ -127,6 +127,33 @@ TEST(YieldSolver, ZeroCouponClosedFormYield) {
   EXPECT_NEAR(r.yield, 0.06, 1e-10);
 }
 
+TEST(YieldSolver, ZeroRateFixedBondDoesNotProduceNaNAtExtremeLowYield) {
+  // Regression, found by the 100,000-request scale run (request scale-77681): a FixedBullet bond with
+  // coupon rate 0 has zero-amount coupon flows. At the solver's lowest bracket point (1 + y/m = 0.01)
+  // pow(0.01, e) underflows to 0 for e > ~160, and 0/0 = NaN made the solver report NumericalFailure
+  // for a perfectly valid price. Fixed by skipping zero-amount flows in the sums.
+  RawBondTerms raw = ValidRaw();
+  raw.face_value = 1000.0;
+  raw.coupon_rate = 0.0;
+  raw.frequency = 12;
+  raw.issue = {2009, 8, 7};
+  raw.maturity = {2031, 8, 7};
+  raw.day_count = yubi::DayCount::Thirty360E;
+  const auto setup = Prepare(raw, D(2016, 12, 4));
+  ASSERT_GT(setup.flows.back().k, 170);  // long enough for the underflow
+
+  // The raw sum at the bracket floor must be +inf (price above any target), never NaN.
+  EXPECT_TRUE(std::isinf(yubi::discounted_sum(setup, 0.01)));
+
+  const double price = 647.227513;
+  const auto r = yubi::solve_yield(setup, price, PriceKind::Dirty);
+  ASSERT_EQ(r.status, SolverStatus::Converged) << r.message;
+  // Independent closed form: only the final 1000 is non-zero, so 1000 / (1 + y/12)^e = price.
+  const double e = static_cast<double>(setup.flows.back().k) + setup.w;
+  const double y_closed = 12.0 * (std::pow(1000.0 / price, 1.0 / e) - 1.0);
+  EXPECT_NEAR(r.yield, y_closed, 1e-9);
+}
+
 TEST(YieldSolver, CleanAndDirtyInputsAgree) {
   const auto setup = Prepare(Fixed(0.05), D(2022, 5, 20));
   const auto p = PriceOf(setup, 0.071);

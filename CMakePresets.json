@@ -20,10 +20,10 @@
     {
       "name": "release",
       "inherits": "base",
-      "displayName": "Release (-O2, warnings as errors)",
+      "displayName": "Release (-O3; warnings shown but not fatal, so other compilers in containers still build)",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "YUBI_WARNINGS_AS_ERRORS": "ON"
+        "YUBI_WARNINGS_AS_ERRORS": "OFF"
       }
     },
     {

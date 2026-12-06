@@ -42,6 +42,10 @@ Result<PricingSetup> prepare_pricing(const Bond& bond, const Schedule& schedule,
 double discounted_sum(const PricingSetup& setup, double base) {
   double sum = 0.0;
   for (const DiscountedFlow& f : setup.flows) {
+    // A zero-amount flow (coupon rate 0) contributes exactly 0. Skipping it matters: at extreme
+    // yields base^e can underflow to 0 and 0/0 would be NaN. Exact comparison is intended:
+    // the amount is the literal product face * 0.0 / m, which is exactly zero.
+    if (f.amount == 0.0) continue;
     sum += f.amount / std::pow(base, static_cast<double>(f.k) + setup.w);
   }
   return sum;

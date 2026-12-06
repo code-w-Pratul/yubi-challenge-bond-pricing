@@ -3,8 +3,9 @@
 A small, deterministic, convention-aware bond pricing engine in C++20, built for the Yubi Engineering Campus
 Challenge, Problem 1 (High-Precision Bond Pricing Engine).
 
-Status: the repository has no git commits yet. Everything below was built and run on one machine
-(Windows 11, MSYS2 GCC 16.2.0 and Clang 23.1.3). See [Limitations](#limitations) and
+Status: everything below was built and run on one Windows 11 machine (MSYS2 GCC 16.2.0 and Clang 23.1.3).
+Linux and the Docker image are exercised only by the GitHub Actions workflow (`.github/workflows/ci.yml`); check
+its result on the repository's Actions tab. See [Limitations](#limitations) and
 [What has and has not been verified](#what-has-and-has-not-been-verified) before relying on any claim.
 
 ## What it does
@@ -37,24 +38,34 @@ worked examples with hand arithmetic are in [docs/pricing.md](docs/pricing.md); 
 
 ## The one command
 
-From a clean checkout:
+With Docker (the intended evaluation path):
 
 ```
-./run.sh
+docker build -t yubibond . && docker run --rm yubibond
 ```
 
-It configures the `release` preset, builds the library, CLI and tests with `-Wall -Wextra -Wpedantic -Werror`,
-runs all tests with `ctest`, then runs `yubi_cli data/sample_bonds.json` and prints the result. It exits non-zero
-if any step fails.
+The image build configures, compiles and runs all tests (a failing test fails the build); `docker run` then
+re-runs the tests and prices `data/sample_bonds.json`. To price your own file:
+`docker run --rm -v "$PWD/my:/data" yubibond ./run.sh /data/requests.json`.
+**Verification:** Docker was not available on the development machine. The image is built and run only by the
+`docker` job in `.github/workflows/ci.yml`; its log shows the build and run times. Until that job has passed,
+treat the Docker path as unverified.
 
-**Verified:** run from a fresh copy of the repository files (no `build/` directory) in MSYS2's UCRT64 shell on
-Windows 11, with CMake 4.5.1, Ninja 1.13.2 and GCC 16.2.0: all 180 tests passed and the sample printed 8 of 8
-requests OK (394 to 497 seconds across three runs, nearly all of it the first-time download of the pinned
-dependencies; the latest run was on the final file set). The exact
-invocation was `C:\msys64\usr\bin\bash.exe -lc "./run.sh"` with `MSYSTEM=UCRT64`, `MSYS2_PATH_TYPE=inherit` and
-`CHERE_INVOKING=1` set and the directory containing `cmake` and `ninja` on `PATH`. Git Bash does not work with
-this MSYS2 GCC on the test machine (its bundled DLLs shadow the compiler's). **Not verified:** Linux, macOS,
-MSVC, older compilers or CMake, and the Docker image.
+Without Docker, from a clean checkout:
+
+```
+./run.sh                 # or: ./run.sh path/to/requests.json
+```
+
+It configures the `release` preset, builds the library, CLI and tests, runs all tests with `ctest`, then runs
+`yubi_cli` on the sample (or the given file) and prints the result. It exits non-zero if any step fails.
+
+**Verified:** from a fresh copy of the repository files (no `build/` directory) in MSYS2's UCRT64 shell on
+Windows 11, with CMake 4.5.1, Ninja 1.13.2 and GCC 16.2.0: all tests passed and the sample printed 8 of 8 requests
+OK in **68 seconds** end to end (configure 18 s, including downloading the three pinned archives). The invocation was
+`C:\msys64\usr\bin\bash.exe -lc "./run.sh"` with `MSYSTEM=UCRT64`, `MSYS2_PATH_TYPE=inherit`, `CHERE_INVOKING=1`
+and the directory containing `cmake` and `ninja` on `PATH`. Git Bash does not work with this MSYS2 GCC on the test
+machine (its bundled DLLs shadow the compiler's). Linux is run only by the CI workflow (`native` job, GCC and Clang).
 
 ## Sample input and output
 
@@ -219,8 +230,11 @@ JSON cannot carry NaN or infinity, so `NonFinite` is exercised only by library-l
 
 **Process and verification**
 
-15. Tested on one machine and operating system (Windows 11) with two compilers. Not tested on Linux, macOS or MSVC.
-    The `Dockerfile` has never been built or run. There is no CI.
+15. Tested locally on one machine and operating system (Windows 11) with two compilers. Linux and the Docker image
+    are exercised only by the GitHub Actions workflow; macOS and MSVC are not tested anywhere. The Docker image's
+    apt packages are not version-pinned (the base image is pinned by digest). The `release` preset (used by
+    `./run.sh` and Docker) does not treat warnings as errors, so an unfamiliar compiler cannot fail the build on a
+    new warning; `dev` and `asan` keep `-Werror`.
 16. ASan and UBSan ran only with Clang 23.1.3 on Windows. LeakSanitizer is unavailable there, so memory leaks were
     not checked. The sanitizer build is not part of `./run.sh`.
 17. The Python reference pricer is independent code (different language, exact fractions, 40-digit decimals, no
@@ -233,32 +247,40 @@ JSON cannot carry NaN or infinity, so `NonFinite` is exercised only by library-l
     bugs by deliberately editing the source (dozens of edits across the phases, each followed by a test run;
     a few did not compile or turned out to be no-ops and were redone). This was manual, is not an automated
     mutation test, and the temporary scripts were not kept in the repository, so it cannot be reproduced from it.
-20. No concurrency or parallelism (out of scope). The first configure needs network access and took about 6
-    minutes on the test machine.
+20. No concurrency or parallelism (out of scope). The first configure needs network access (it downloads three
+    SHA-256-checked archives from github.com).
+21. The whole input file and all results are held in memory as JSON documents: about 3.9 KB per request (389 MB
+    peak for 100,000 requests; see [Scale run](#scale-run-end-to-end)). Very large batches need more memory, not just
+    more time.
+22. A maturity on 28 February of a non-leap year is a month end, so the end-of-month rule puts all coupons on month
+    ends; an issue date on the 28th of another month is then rejected as a stub. In the 100,000-request scale run,
+    60 requests were rejected for exactly this reason.
 
 ## Pinned versions
 
 | Item | Version | Exact pin | How the pin was resolved |
 |---|---|---|---|
-| GoogleTest | v1.15.2 | commit `b514bdc898e2951020cbdca1304b75f5950d1f59` | `git ls-remote --tags` |
-| nlohmann/json | v3.11.3 | commit `9cca280a4d0ccf0c08f47a99aa71d1b0e52f8d03` | `git ls-remote --tags` |
-| Google Benchmark (benchmarks only) | v1.9.4 | commit `eddb0241389718a23a42db6af5f0164b6e0139af` | `git ls-remote --tags` (peeled commit) |
-| Docker base image | `ubuntu:24.04` (tag, no digest) | not resolved | Dockerfile never built |
+| GoogleTest | v1.15.2 | archive of commit `b514bdc8…` , SHA-256 `9257316d…8baa64` | `git ls-remote --tags`; hash computed from the download |
+| nlohmann/json | v3.11.3 | release asset `json.tar.xz`, SHA-256 `d6c65aca…81757d` | release page; hash computed from the download |
+| Google Benchmark (benchmarks only) | v1.9.4 | archive of commit `eddb0241…`, SHA-256 `55808319…aa6122` | `git ls-remote --tags` (peeled); hash computed from the download |
+| Docker base image | `ubuntu:24.04` | index digest `sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391` | Docker Hub API, 2026-12-06 |
+| CI checkout action | `actions/checkout` v4.2.2 | commit `11bd71901bbe5b1630ceea73d27597364c9af683` | `git ls-remote --tags` |
 | Language | C++20 | `CMAKE_CXX_STANDARD 20` | |
 | CMake | declared minimum 3.20 | tested with 4.5.1 only | |
 | Python (reference pricer, report script) | 3.x, standard library only | tested with 3.12.2 | |
 
-Tested toolchains: GCC 16.2.0 (MSYS2 UCRT64), Clang 23.1.3 (MSYS2 CLANG64), Ninja 1.13.2. No other dependencies.
+Full hashes are in `CMakeLists.txt`; CMake refuses a download whose SHA-256 differs. Tested toolchains: GCC 16.2.0
+(MSYS2 UCRT64), Clang 23.1.3 (MSYS2 CLANG64), Ninja 1.13.2. No other dependencies.
 
 ## Build, test, run
 
 Presets (`CMakePresets.json`): `dev` (Debug), `release`, `asan` (Debug with ASan and UBSan), `bench` (Release with
-benchmarks, tests off). All use Ninja and `-Wall -Wextra -Wpedantic -Werror`.
+benchmarks, tests off). All use Ninja and `-Wall -Wextra -Wpedantic`; all except `release` add `-Werror`.
 
 ```
 cmake --preset dev
 cmake --build --preset dev
-ctest --preset dev                       # 180 tests
+ctest --preset dev                       # 181 tests
 build/dev/yubi_cli data/sample_bonds.json
 ```
 
@@ -273,7 +295,7 @@ cmake --build --preset asan
 ctest --preset asan
 ```
 
-Verified with Clang 23.1.3 (MSYS2 `clang64`, whose `bin` directory must be on `PATH` for the runtime DLLs): all 180
+Verified with Clang 23.1.3 (MSYS2 `clang64`, whose `bin` directory must be on `PATH` for the runtime DLLs): all 181
 tests pass with no findings. The MSYS2 GCC has no sanitizer runtimes and cannot build this preset. These commands
 were run with the dependency sources reused from an earlier build via `-DFETCHCONTENT_SOURCE_DIR_*`, which only
 avoids the download.
@@ -311,6 +333,24 @@ wall-clock; including schedule generation 742.8 ns; a batch of 1,000 mixed bonds
 1.812 ms (details, spread and caveats in that file). Workloads are defined in the header comment of
 `bench/bench_pricing.cpp`.
 
+### Scale run (end to end)
+
+`python scripts/make_scale_input.py N file.json` writes N randomized, out-of-sample requests (fixed seed; random
+issue year, tenor 1 to 30 years, all frequencies and day counts, 10% zero-coupon, every third request solves the
+yield from a clean or dirty price). Timed with the Release `yubi_cli` on the benchmark machine, 3 runs each:
+
+| Requests | Input size | Wall time | Per request | Peak working set | Results |
+|---|---|---|---|---|---|
+| 10,000 | 2.7 MB | 0.43 to 0.58 s | 43 to 58 us | 44.5 MB | 9,991 ok; 5 `UnsupportedStub`, 4 `Unbracketed` |
+| 100,000 | 27.4 MB | 4.15 to 4.93 s | 41 to 49 us | 388.9 MB | 99,898 ok; 60 `UnsupportedStub`, 42 `Unbracketed` |
+
+Every failure was inspected: all `UnsupportedStub` requests mature on 28 February of a non-leap year (limitation
+22), and all `Unbracketed` ones settle days before maturity at 60 to 80% of face, which needs a yield above the
+search cap of 1000. The first scale run also produced one `NumericalFailure`, a real bug (NaN from zero-amount flows
+when `pow` underflowed; see AI_AUDIT.md incident 1), fixed with a regression test before the numbers above were taken.
+Per-request time is about 20 times the benchmarked pricing cost, so JSON input and output most likely dominate; this
+is inferred from the two measurements, not profiled.
+
 ## Architecture
 
 See [docs/architecture.md](docs/architecture.md). In short: `domain`, `conventions`, `validation`, `schedule`,
@@ -331,16 +371,22 @@ checked with text searches (not proofs).
 
 ## What has and has not been verified
 
-Verified by commands I ran: the builds and 180 tests in the `dev`, `release` (through `./run.sh`) and `asan`
-presets; the clean-checkout `./run.sh`; the fixture and sample regeneration; the benchmark run; the separation
-text searches. Not verified: Linux, macOS, MSVC, Docker, minimum compiler and CMake versions, any other machine, and
-the primary ISDA and SIFMA definitions. [AI_AUDIT.md](AI_AUDIT.md) is a template for the author to fill in.
+Verified by commands run on the development machine: the builds and 181 tests in the `dev`, `release` and `asan`
+presets; the clean-checkout `./run.sh` (68 s); the fixture and sample regeneration; the benchmark run; the scale run;
+the separation text searches. Verified only once the GitHub Actions workflow has run on the pushed commit: Linux
+(GCC, Clang, ASan with leak detection) and the Docker image. Not verified anywhere: macOS, MSVC, minimum compiler
+and CMake versions, and the primary ISDA and SIFMA definitions. [AI_AUDIT.md](AI_AUDIT.md) holds the AI incidents,
+drafted from the working log for the candidate to confirm.
 
 ## Repository layout
+
+The required top-level items are present: `README.md`, `SUBMISSION.md`, `Dockerfile`, `src/`, `tests/`.
+Public headers live in `include/` beside `src/`, which is the usual C++ library layout.
 
 ```
 include/yubi/<module>/   public headers, each starting with a CONTRACT comment
 src/<module>/            implementations;  src/cli/main.cpp is yubi_cli
+.github/workflows/ci.yml Linux CI: docker build + run, native ./run.sh, dev (-Werror) and asan, GCC and Clang
 tests/                   GoogleTest suites, tests/data/ reference fixtures
 bench/                   Google Benchmark workloads
 scripts/                 reference_pricer.py, benchmark scripts
