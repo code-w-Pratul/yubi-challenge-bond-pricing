@@ -6,7 +6,7 @@
 
 **Institution & Roll Identifier:** Vellore Institute of Technology | 23BCE10290
 
-**GitHub Repository Link:** https://github.com/code-w-Pratul/Yubi
+**GitHub Repository Link:** https://github.com/code-w-Pratul/yubi-challenge-bond-pricing
 
 **Target Commit Hash:** submitted to the campus coordinator (a commit cannot contain its own hash)
 
