@@ -1,0 +1,51 @@
+﻿{
+    "collected_at":  "2026-12-06T10:42:30.0467971+05:30",
+    "commands":  {
+                     "cpu":  "Get-CimInstance Win32_Processor",
+                     "ram":  "Get-CimInstance Win32_ComputerSystem; Get-CimInstance Win32_PhysicalMemory",
+                     "os":  "Get-CimInstance Win32_OperatingSystem",
+                     "power":  "powercfg /getactivescheme",
+                     "compiler":  "\u003cCMAKE_CXX_COMPILER\u003e --version ; \u003cCMAKE_CXX_COMPILER\u003e -dumpmachine",
+                     "flags":  "CMakeCache.txt and compile_commands.json of the benchmark build"
+                 },
+    "cpu_model":  "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "cpu_manufacturer":  "GenuineIntel",
+    "cpu_sockets":  1,
+    "cpu_physical_cores":  4,
+    "cpu_logical_cores":  8,
+    "cpu_max_clock_mhz":  1382,
+    "cpu_current_clock_mhz":  1382,
+    "cpu_l2_cache_kb":  5120,
+    "cpu_l3_cache_kb":  8192,
+    "ram_total_bytes":  16889192448,
+    "ram_modules":  [
+                        {
+                            "capacity_bytes":  8589934592,
+                            "speed_mhz":  3200,
+                            "configured_clock_mhz":  3200
+                        },
+                        {
+                            "capacity_bytes":  8589934592,
+                            "speed_mhz":  3200,
+                            "configured_clock_mhz":  3200
+                        }
+                    ],
+    "os_caption":  "Microsoft Windows 11 Home Single Language",
+    "os_version":  "10.0.26300",
+    "os_build":  "26300",
+    "os_architecture":  "64-bit",
+    "power_plan":  "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "compiler_path":  "C:/msys64/ucrt64/bin/g++.exe",
+    "compiler_version":  "g++.exe (Rev6, Built by MSYS2 project) 16.2.0",
+    "compiler_target":  "x86_64-w64-mingw32",
+    "cmake_version":  "cmake version 4.5.1",
+    "ninja_version":  "1.13.2.git.kitware.jobserver-pipe-1",
+    "cmake_build_type":  "Release",
+    "cmake_cxx_flags":  "",
+    "cmake_cxx_flags_release":  "-O3 -DNDEBUG",
+    "compile_command_bench_pricing_cpp":  "C:\\msys64\\ucrt64\\bin\\g++.exe -DBENCHMARK_STATIC_DEFINE -ID:/Yubi/include -ID:/Yubi/build/bench/_deps/googlebenchmark-src/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror -o bench\\CMakeFiles\\yubi_bench.dir\\bench_pricing.cpp.obj -c D:\\Yubi\\bench\\bench_pricing.cpp",
+    "compile_command_src_pricing_cpp":  "C:\\msys64\\ucrt64\\bin\\g++.exe -ID:/Yubi/include -isystem D:/Yubi/build/dev/_deps/nlohmann_json-src/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror -o CMakeFiles\\yubi.dir\\src\\pricing\\pricing.cpp.obj -c D:\\Yubi\\src\\pricing\\pricing.cpp",
+    "benchmark_binary":  "D:\\Yubi\\build\\bench\\bench\\yubi_bench.exe",
+    "benchmark_binary_sha256":  "3E15618357796F0FD93CF19058786B2F83B8644A9B34CF234BF8734757880F6D",
+    "benchmark_binary_bytes":  790723
+}

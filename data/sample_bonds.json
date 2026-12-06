@@ -1,0 +1,131 @@
+{
+  "requests": [
+    {
+      "id": "fixed-semiannual-mid-period",
+      "bond": {
+        "type": "fixed",
+        "face_value": 100,
+        "coupon_rate": 0.05,
+        "frequency": 2,
+        "issue_date": "2020-01-15",
+        "maturity_date": "2025-01-15",
+        "day_count": "30/360 US",
+        "currency": "USD"
+      },
+      "settlement_date": "2023-03-15",
+      "yield": 0.06
+    },
+    {
+      "id": "premium-quarterly-act-act-eom",
+      "bond": {
+        "type": "fixed",
+        "face_value": 1000,
+        "coupon_rate": 0.06,
+        "frequency": 4,
+        "issue_date": "2023-03-31",
+        "maturity_date": "2027-03-31",
+        "day_count": "ACT/ACT ISDA",
+        "currency": "USD"
+      },
+      "settlement_date": "2024-02-15",
+      "yield": 0.04
+    },
+    {
+      "id": "discount-monthly-eom-act365f",
+      "bond": {
+        "type": "fixed",
+        "face_value": 250000,
+        "coupon_rate": 0.04,
+        "frequency": 12,
+        "issue_date": "2023-08-31",
+        "maturity_date": "2024-08-31",
+        "day_count": "ACT/365F",
+        "currency": "USD"
+      },
+      "settlement_date": "2023-11-15",
+      "yield": 0.07
+    },
+    {
+      "id": "zero-coupon-semiannual-act360",
+      "bond": {
+        "type": "zero_coupon",
+        "face_value": 100,
+        "frequency": 2,
+        "issue_date": "2022-06-30",
+        "maturity_date": "2027-06-30",
+        "day_count": "ACT/360",
+        "currency": "USD"
+      },
+      "settlement_date": "2024-09-10",
+      "yield": 0.05
+    },
+    {
+      "id": "annual-act-act-leap-settlement",
+      "bond": {
+        "type": "fixed",
+        "face_value": 100,
+        "coupon_rate": 0.0475,
+        "frequency": 1,
+        "issue_date": "2016-12-31",
+        "maturity_date": "2026-12-31",
+        "day_count": "ACT/ACT ISDA",
+        "currency": "USD"
+      },
+      "settlement_date": "2024-02-29",
+      "yield": 0.0425
+    },
+    {
+      "id": "solve-from-clean-price",
+      "bond": {
+        "type": "fixed",
+        "face_value": 100,
+        "coupon_rate": 0.05,
+        "frequency": 2,
+        "issue_date": "2021-05-15",
+        "maturity_date": "2031-05-15",
+        "day_count": "30E/360",
+        "currency": "USD"
+      },
+      "settlement_date": "2024-08-20",
+      "price": {
+        "value": 97.208466,
+        "kind": "clean"
+      }
+    },
+    {
+      "id": "solve-from-dirty-zero-coupon",
+      "bond": {
+        "type": "zero_coupon",
+        "face_value": 1000,
+        "frequency": 1,
+        "issue_date": "2020-02-29",
+        "maturity_date": "2030-02-28",
+        "day_count": "ACT/ACT ISDA",
+        "currency": "USD"
+      },
+      "settlement_date": "2026-07-04",
+      "price": {
+        "value": 851.400472,
+        "kind": "dirty"
+      }
+    },
+    {
+      "id": "par-bond-on-coupon-date",
+      "bond": {
+        "type": "fixed",
+        "face_value": 100,
+        "coupon_rate": 0.05,
+        "frequency": 2,
+        "issue_date": "2020-01-15",
+        "maturity_date": "2025-01-15",
+        "day_count": "30/360 US",
+        "currency": "USD"
+      },
+      "settlement_date": "2023-01-15",
+      "price": {
+        "value": 100.0,
+        "kind": "clean"
+      }
+    }
+  ]
+}

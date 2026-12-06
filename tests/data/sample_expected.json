@@ -1,0 +1,100 @@
+{
+  "expected": {
+    "fixed-semiannual-mid-period": {
+      "cash_flow_count": 4,
+      "w": 0.6666666666666666,
+      "dirty": 99.11321152953475,
+      "accrued": 0.8333333333333334,
+      "clean": 98.27987819620142,
+      "yield": 0.06,
+      "macaulay_duration": 1.7605690376361964,
+      "modified_duration": 1.7092903278021325,
+      "convexity": 3.8270130795247903,
+      "source": "input"
+    },
+    "premium-quarterly-act-act-eom": {
+      "cash_flow_count": 13,
+      "w": 0.49449060693641617,
+      "dirty": 1066.0172891557052,
+      "accrued": 7.582640895953757,
+      "clean": 1058.4346482597514,
+      "yield": 0.04,
+      "macaulay_duration": 2.8602548844496973,
+      "modified_duration": 2.831935529158116,
+      "convexity": 9.196157436214678,
+      "source": "input"
+    },
+    "discount-monthly-eom-act365f": {
+      "cash_flow_count": 10,
+      "w": 0.5,
+      "dirty": 244656.40364713405,
+      "accrued": 416.6666666666667,
+      "clean": 244239.73698046737,
+      "yield": 0.07,
+      "macaulay_duration": 0.7791257239505222,
+      "modified_duration": 0.7746071820552002,
+      "convexity": 0.6706086140442128,
+      "source": "input"
+    },
+    "zero-coupon-semiannual-act360": {
+      "cash_flow_count": 1,
+      "w": 0.6086956521739131,
+      "dirty": 87.06690421772451,
+      "accrued": 0.0,
+      "clean": 87.06690421772451,
+      "yield": 0.05,
+      "macaulay_duration": 2.8043478260869565,
+      "modified_duration": 2.735949098621421,
+      "convexity": 8.820026786648059,
+      "source": "input"
+    },
+    "annual-act-act-leap-settlement": {
+      "cash_flow_count": 3,
+      "w": 0.8360593153730416,
+      "dirty": 102.07512518457979,
+      "accrued": 0.7787182519780524,
+      "clean": 101.29640693260174,
+      "yield": 0.0425,
+      "macaulay_duration": 2.7030628399561665,
+      "modified_duration": 2.592866033531095,
+      "convexity": 9.398920696413475,
+      "source": "input"
+    },
+    "solve-from-clean-price": {
+      "cash_flow_count": 14,
+      "w": 0.4722222222222222,
+      "dirty": 98.52791029499822,
+      "accrued": 1.3194444444444444,
+      "clean": 97.20846585055378,
+      "yield": 0.055,
+      "macaulay_duration": 5.709814920762846,
+      "modified_duration": 5.556997489793524,
+      "convexity": 37.0896761105378,
+      "source": "solved"
+    },
+    "solve-from-dirty-zero-coupon": {
+      "cash_flow_count": 1,
+      "w": 0.6547945205479452,
+      "dirty": 851.4004716376488,
+      "accrued": 0.0,
+      "clean": 851.4004716376488,
+      "yield": 0.045,
+      "macaulay_duration": 3.654794520547945,
+      "modified_duration": 3.4974110244477945,
+      "convexity": 15.578688682012984,
+      "source": "solved"
+    },
+    "par-bond-on-coupon-date": {
+      "cash_flow_count": 4,
+      "w": 1.0,
+      "dirty": 100.0,
+      "accrued": 0.0,
+      "clean": 100.0,
+      "yield": 0.05,
+      "macaulay_duration": 1.928011781605026,
+      "modified_duration": 1.8809871040049035,
+      "convexity": 4.531141151434786,
+      "source": "solved"
+    }
+  }
+}

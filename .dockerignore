@@ -1,0 +1,8 @@
+build/
+out/
+.git/
+.cache/
+.vs/
+.vscode/
+__pycache__/
+*.pyc

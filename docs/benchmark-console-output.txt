@@ -1,0 +1,59 @@
+------------------------------------------------------------------------------------------------
+Benchmark                                      Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------
+1_PricingOnly                                198 ns          194 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                200 ns          201 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                195 ns          194 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                200 ns          201 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                213 ns          212 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                203 ns          196 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                192 ns          194 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                193 ns          188 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                194 ns          191 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly                                194 ns          194 ns      5973333 cash_flows=10 coupon_periods=10
+1_PricingOnly_mean                           198 ns          196 ns           10 cash_flows=10 coupon_periods=10
+1_PricingOnly_median                         196 ns          194 ns           10 cash_flows=10 coupon_periods=10
+1_PricingOnly_stddev                        6.35 ns         6.80 ns           10 cash_flows=0 coupon_periods=0
+1_PricingOnly_cv                            3.21 %          3.46 %            10 cash_flows=0.00% coupon_periods=0.00%
+2_WithScheduleGeneration                     752 ns          746 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     750 ns          722 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     721 ns          714 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     798 ns          769 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     734 ns          730 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     747 ns          746 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     729 ns          730 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     723 ns          722 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     739 ns          730 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration                     735 ns          738 ns      1991111 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration_mean                743 ns          735 ns           10 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration_median              737 ns          730 ns           10 cash_flows=10 coupon_periods=10
+2_WithScheduleGeneration_stddev             22.1 ns         15.8 ns           10 cash_flows=0 coupon_periods=0
+2_WithScheduleGeneration_cv                 2.97 %          2.15 %            10 cash_flows=0.00% coupon_periods=0.00%
+3_Batch_1000_bonds                       2168016 ns      2131713 ns          689 avg_periods=56.929 bonds=1k items_per_second=469.106k/s
+3_Batch_1000_bonds                       2044159 ns      2063679 ns          689 avg_periods=56.929 bonds=1k items_per_second=484.571k/s
+3_Batch_1000_bonds                       2037808 ns      2018324 ns          689 avg_periods=56.929 bonds=1k items_per_second=495.461k/s
+3_Batch_1000_bonds                       2080890 ns      2063679 ns          689 avg_periods=56.929 bonds=1k items_per_second=484.571k/s
+3_Batch_1000_bonds                       2008692 ns      2018324 ns          689 avg_periods=56.929 bonds=1k items_per_second=495.461k/s
+3_Batch_1000_bonds                       2282624 ns      2177068 ns          689 avg_periods=56.929 bonds=1k items_per_second=459.333k/s
+3_Batch_1000_bonds                       2078479 ns      2063679 ns          689 avg_periods=56.929 bonds=1k items_per_second=484.571k/s
+3_Batch_1000_bonds                       1978590 ns      1972968 ns          689 avg_periods=56.929 bonds=1k items_per_second=506.851k/s
+3_Batch_1000_bonds                       1980039 ns      1995646 ns          689 avg_periods=56.929 bonds=1k items_per_second=501.091k/s
+3_Batch_1000_bonds                       1957051 ns      1927612 ns          689 avg_periods=56.929 bonds=1k items_per_second=518.776k/s
+3_Batch_1000_bonds_mean                  2061635 ns      2043269 ns           10 avg_periods=56.929 bonds=1k items_per_second=489.979k/s
+3_Batch_1000_bonds_median                2040983 ns      2041001 ns           10 avg_periods=56.929 bonds=1k items_per_second=490.016k/s
+3_Batch_1000_bonds_stddev                  99429 ns        73640 ns           10 avg_periods=1.23119u bonds=0 items_per_second=17.5121k/s
+3_Batch_1000_bonds_cv                       4.82 %          3.60 %            10 avg_periods=0.00% bonds=0.00% items_per_second=3.57%
+4_LongMaturityStress_100_bonds           1703903 ns      1691546 ns          896 avg_periods=786 bonds=100 items_per_second=59.1175k/s
+4_LongMaturityStress_100_bonds           1714145 ns      1691546 ns          896 avg_periods=786 bonds=100 items_per_second=59.1175k/s
+4_LongMaturityStress_100_bonds           1781215 ns      1708984 ns          896 avg_periods=786 bonds=100 items_per_second=58.5143k/s
+4_LongMaturityStress_100_bonds           1728512 ns      1726423 ns          896 avg_periods=786 bonds=100 items_per_second=57.9232k/s
+4_LongMaturityStress_100_bonds           2096956 ns      2092634 ns          896 avg_periods=786 bonds=100 items_per_second=47.7867k/s
+4_LongMaturityStress_100_bonds           1791711 ns      1743862 ns          896 avg_periods=786 bonds=100 items_per_second=57.344k/s
+4_LongMaturityStress_100_bonds           1795669 ns      1778739 ns          896 avg_periods=786 bonds=100 items_per_second=56.2196k/s
+4_LongMaturityStress_100_bonds           1848014 ns      1848493 ns          896 avg_periods=786 bonds=100 items_per_second=54.0981k/s
+4_LongMaturityStress_100_bonds           1847766 ns      1831055 ns          896 avg_periods=786 bonds=100 items_per_second=54.6133k/s
+4_LongMaturityStress_100_bonds           1811935 ns      1813616 ns          896 avg_periods=786 bonds=100 items_per_second=55.1385k/s
+4_LongMaturityStress_100_bonds_mean      1811983 ns      1792690 ns           10 avg_periods=786 bonds=100 items_per_second=55.9873k/s
+4_LongMaturityStress_100_bonds_median    1793690 ns      1761300 ns           10 avg_periods=786 bonds=100 items_per_second=56.7818k/s
+4_LongMaturityStress_100_bonds_stddev     112365 ns       119920 ns           10 avg_periods=0 bonds=0 items_per_second=3.4165k/s
+4_LongMaturityStress_100_bonds_cv           6.20 %          6.69 %            10 avg_periods=0.00% bonds=0.00% items_per_second=6.10%

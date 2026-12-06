@@ -1,0 +1,1 @@
+yubi_bench.exe --benchmark_repetitions=10 --benchmark_min_warmup_time=0.5 --benchmark_min_time=1.0s --benchmark_out=build/bench/results.json --benchmark_out_format=json

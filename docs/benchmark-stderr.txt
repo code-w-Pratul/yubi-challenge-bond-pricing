@@ -1,0 +1,8 @@
+2026-12-06T10:42:30+05:30
+Running D:\Yubi\build\bench\bench\yubi_bench.exe
+Run on (8 X 1382 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
