@@ -4,8 +4,8 @@ A small, deterministic, convention-aware bond pricing engine in C++20, built for
 Challenge, Problem 1 (High-Precision Bond Pricing Engine).
 
 Status: everything below was built and run on one Windows 11 machine (MSYS2 GCC 16.2.0 and Clang 23.1.3).
-Linux and the Docker image are exercised only by the GitHub Actions workflow (`.github/workflows/ci.yml`); check
-its result on the repository's Actions tab. See [Limitations](#limitations) and
+Linux and the Docker image are exercised by the GitHub Actions workflow (`.github/workflows/ci.yml`), which
+passed on commit `0610dbf`; see the Actions tab. See [Limitations](#limitations) and
 [What has and has not been verified](#what-has-and-has-not-been-verified) before relying on any claim.
 
 ## What it does
@@ -47,9 +47,10 @@ docker build -t yubibond . && docker run --rm yubibond
 The image build configures, compiles and runs all tests (a failing test fails the build); `docker run` then
 re-runs the tests and prices `data/sample_bonds.json`. To price your own file:
 `docker run --rm -v "$PWD/my:/data" yubibond ./run.sh /data/requests.json`.
-**Verification:** Docker was not available on the development machine. The image is built and run only by the
-`docker` job in `.github/workflows/ci.yml`; its log shows the build and run times. Until that job has passed,
-treat the Docker path as unverified.
+**Verification:** Docker was not available on the development machine. The image is built and run by the `docker`
+job in `.github/workflows/ci.yml` on GitHub's `ubuntu-24.04` runners. Workflow run #1 (commit `0610dbf`) completed
+successfully, including that job, the native GCC and Clang builds and the ASan/UBSan jobs, in 2 min 1 s
+for the whole workflow (jobs run in parallel). See the repository's Actions tab for the logs of later commits.
 
 Without Docker, from a clean checkout:
 
@@ -373,8 +374,8 @@ checked with text searches (not proofs).
 
 Verified by commands run on the development machine: the builds and 181 tests in the `dev`, `release` and `asan`
 presets; the clean-checkout `./run.sh` (68 s); the fixture and sample regeneration; the benchmark run; the scale run;
-the separation text searches. Verified only once the GitHub Actions workflow has run on the pushed commit: Linux
-(GCC, Clang, ASan with leak detection) and the Docker image. Not verified anywhere: macOS, MSVC, minimum compiler
+the separation text searches. Verified by GitHub Actions run #1 on commit `0610dbf` (passed): Linux (GCC, Clang, ASan/UBSan with leak
+detection) and the Docker image build and run. Not verified anywhere: macOS, MSVC, minimum compiler
 and CMake versions, and the primary ISDA and SIFMA definitions. [AI_AUDIT.md](AI_AUDIT.md) holds the AI incidents,
 drafted from the working log for the candidate to confirm.
 

@@ -1,10 +1,14 @@
 # Submission
 
 **Problem Number & Title:** Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** <FULL NAME>
-**Institution & Roll Identifier:** <COLLEGE NAME> | <ROLL NUMBER>
-**GitHub Repository Link:** <REPO URL>
-**Target Commit Hash:** <SHA> (as reported to the coordinator; a file cannot contain its own commit hash)
+
+**Candidate Name:** Pratul Santosh Singh
+
+**Institution & Roll Identifier:** Vellore Institute of Technology | 23BCE10290
+
+**GitHub Repository Link:** https://github.com/code-w-Pratul/Yubi
+
+**Target Commit Hash:** submitted to the campus coordinator (a commit cannot contain its own hash)
 
 ## 1. Problem Definition
 
